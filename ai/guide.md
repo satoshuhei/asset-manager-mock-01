@@ -19,6 +19,7 @@
 - DB: SQLite
 - Frontend: Django Template（サーバーサイドレンダリング）
 - Hosting: Windows Server + IIS（Reverse Proxy）+ Waitress
+- CDN: 使用しない
 
 生成AIは以下を変更してはならない。
 
