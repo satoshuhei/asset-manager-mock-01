@@ -8,6 +8,7 @@ const plumb = window.jsPlumb ? window.jsPlumb.getInstance() : null;
 const addButton = document.getElementById("add-node");
 const saveButton = document.getElementById("save-graph");
 const reloadButton = document.getElementById("reload-graph");
+const undoButton = document.getElementById("undo-link");
 const typeSelect = document.getElementById("node-type");
 const nameInput = document.getElementById("node-name");
 const filterToggles = Array.from(document.querySelectorAll(".filter-toggle"));
@@ -16,6 +17,7 @@ let nodes = [];
 let links = [];
 let selectedNodeId = null;
 let tempId = -1;
+let undoStack = [];
 
 const typeLabels = {
     device: "デバイス",
@@ -47,6 +49,20 @@ function isTypeVisible(nodeType) {
 function getCsrfToken() {
     const meta = document.querySelector("meta[name='csrf-token']");
     return meta ? meta.getAttribute("content") : "";
+}
+
+function syncUndoButton() {
+    undoButton.disabled = undoStack.length === 0;
+}
+
+function linkExists(source, target) {
+    return links.some(
+        (link) =>
+            link.source_id === source.id &&
+            link.source_type === source.type &&
+            link.target_id === target.id &&
+            link.target_type === target.type
+    );
 }
 
 function createCard(node) {
@@ -108,6 +124,12 @@ function handleSelect(card) {
     const target = nodes.find((node) => node.id === nodeId);
 
     if (source && target) {
+        if (linkExists(source, target)) {
+            setStatus("同じ接続が既に存在します。");
+            selectedNodeId = null;
+            card.classList.remove("selected");
+            return;
+        }
         links.push({
             source_id: source.id,
             source_type: source.type,
@@ -194,9 +216,36 @@ function removeLink(index) {
     if (!ok) {
         return;
     }
-    links.splice(index, 1);
+    const removed = links.splice(index, 1)[0];
+    if (removed) {
+        undoStack.push(removed);
+        syncUndoButton();
+    }
     drawLinks();
     setStatus("接続を削除しました。");
+}
+
+function undoLastRemoval() {
+    if (undoStack.length === 0) {
+        return;
+    }
+    const link = undoStack.pop();
+    const source = nodes.find((node) => node.id === link.source_id);
+    const target = nodes.find((node) => node.id === link.target_id);
+    if (!source || !target) {
+        syncUndoButton();
+        setStatus("削除した接続の元カードが見つかりません。");
+        return;
+    }
+    if (linkExists(source, target)) {
+        syncUndoButton();
+        setStatus("同じ接続が既に存在します。");
+        return;
+    }
+    links.push(link);
+    drawLinks();
+    syncUndoButton();
+    setStatus("接続の削除を取り消しました。");
 }
 
 function getCardElement(nodeId) {
@@ -254,6 +303,8 @@ async function loadGraph() {
     nodes = data.nodes || [];
     links = data.links || [];
     selectedNodeId = null;
+    undoStack = [];
+    syncUndoButton();
     renderGraph();
 }
 
@@ -284,6 +335,7 @@ async function saveGraph() {
 addButton.addEventListener("click", addNode);
 saveButton.addEventListener("click", saveGraph);
 reloadButton.addEventListener("click", loadGraph);
+undoButton.addEventListener("click", undoLastRemoval);
 filterToggles.forEach((toggle) => {
     toggle.addEventListener("change", handleFilterChange);
 });

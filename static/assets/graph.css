@@ -71,6 +71,12 @@ body {
     color: #fff;
 }
 
+.toolbar-button[disabled] {
+    background: #e7edf4;
+    color: #9aa7b5;
+    cursor: not-allowed;
+}
+
 .toolbar-status {
     font-size: 12px;
     color: #2d6cdf;

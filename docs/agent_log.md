@@ -66,6 +66,40 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0006
+
+### Instruction
+2 go
+
+### Instruction Summary
+接続の重複防止と削除の取り消し（Undo）機能を追加する。
+
+### Design Interpretation
+UI拡張はstatic/テンプレートの範囲で実施し、保存処理やservices層は変更しない。CDN禁止を維持する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - templates/assets/graph.html
+  - static/assets/graph.js
+  - static/assets/graph.css
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 重複接続防止と削除の取り消し操作を追加するため
+
+### Implementation Summary
+重複接続チェックとUndo操作を追加し、UIボタンと状態制御を反映した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0005
 
 ### Instruction
