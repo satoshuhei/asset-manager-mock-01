@@ -66,6 +66,74 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0009
+
+### Instruction
+サンプルデータを作成する仕組みを作成してください。
+ECU開発業務で使いそうな、リアルなサンプルデータでお願いします。
+
+### Instruction Summary
+ECU開発業務を想定したリアルなサンプルデータ生成の仕組みを追加する。
+
+### Design Interpretation
+生成ロジックはservices層に置き、管理コマンドから実行できるようにする。外部依存は追加しない。
+
+### Change Plan
+- 追加ファイル:
+  - assets/services/sample_data_service.py
+  - assets/management/__init__.py
+  - assets/management/commands/__init__.py
+  - assets/management/commands/seed_sample_data.py
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - ECU開発向けのサンプルデータを再現可能にするため
+
+### Implementation Summary
+ECU開発に即した資産データと関連を生成する管理コマンドを追加する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0008
+
+### Instruction
+動作確認したいです。
+
+### Instruction Summary
+マイグレーションと開発サーバ起動で画面動作を確認する。
+
+### Design Interpretation
+コード変更は行わず、READMEの手順に従ってDB初期化とサーバ起動を行う。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 動作確認のみを実施するため
+
+### Implementation Summary
+migrateとrunserverを実行し、/assets/graph/でUIの確認を行う。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0007
 
 ### Instruction
