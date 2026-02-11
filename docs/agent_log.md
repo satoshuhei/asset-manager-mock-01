@@ -66,6 +66,48 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0014
+
+### Instruction
+構成編集画面をReactで部分SPA化し、API(GET/POST)とForm検証、Service保存を最小実装で動作させる。
+
+### Instruction Summary
+構成編集画面のSSR枠とAPIを追加し、Reactでスロット型UIを実装して保存処理をServiceに委譲する。
+
+### Design Interpretation
+Django SSRは枠のみとし、初期データはJSONで注入する。保存はForm検証を経てServiceが中間テーブルを全入替更新する。
+
+### Change Plan
+- 追加ファイル:
+  - assets/migrations/0002_configuration.py
+  - templates/assets/configuration_edit.html
+  - static/assets/config_editor.css
+  - static/src/config_editor/app.js
+  - static/vendor/config_editor/app.js
+- 変更ファイル:
+  - assets/models.py
+  - assets/forms.py
+  - assets/services/asset_graph_service.py
+  - assets/views.py
+  - assets/urls.py
+  - templates/base.html
+  - package.json
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - SPAマウント、API、検証、保存、静的配布、ビルド設定を追加するため
+
+### Implementation Summary
+構成編集のSSR枠とAPIを追加し、React UIからJSON保存を行う最小構成を実装した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0012
 
 ### Instruction

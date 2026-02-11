@@ -6,6 +6,8 @@ from ..models import (
     AssetGraphLayout,
     AssetLicense,
     AssetRelation,
+    Configuration,
+    ConfigurationItem,
 )
 
 
@@ -13,6 +15,12 @@ ASSET_MODEL_MAP = {
     AssetRelation.TYPE_DEVICE: AssetDevice,
     AssetRelation.TYPE_LICENSE: AssetLicense,
     AssetRelation.TYPE_CONSUMABLE: AssetConsumable,
+}
+
+SLOT_ASSET_MAP = {
+    ConfigurationItem.SLOT_DEVICE: AssetRelation.TYPE_DEVICE,
+    ConfigurationItem.SLOT_LICENSE: AssetRelation.TYPE_LICENSE,
+    ConfigurationItem.SLOT_CONSUMABLE: AssetRelation.TYPE_CONSUMABLE,
 }
 
 
@@ -79,3 +87,68 @@ class AssetGraphService:
                 to_type=link["target_type"],
                 to_id=target_id,
             )
+
+    @staticmethod
+    def load_configuration_edit(configuration_id):
+        configuration, _ = Configuration.objects.get_or_create(
+            id=configuration_id, defaults={"name": f"構成{configuration_id}"}
+        )
+
+        assets = {
+            AssetRelation.TYPE_DEVICE: list(
+                AssetDevice.objects.all().order_by("id").values("id", "name")
+            ),
+            AssetRelation.TYPE_LICENSE: list(
+                AssetLicense.objects.all().order_by("id").values("id", "name")
+            ),
+            AssetRelation.TYPE_CONSUMABLE: list(
+                AssetConsumable.objects.all().order_by("id").values("id", "name")
+            ),
+        }
+
+        slot_items = {slot_type: [] for slot_type in SLOT_ASSET_MAP.keys()}
+        for item in ConfigurationItem.objects.filter(
+            configuration=configuration
+        ).order_by("slot_type", "order_index"):
+            slot_items[item.slot_type].append(item.asset_id)
+
+        slots = [
+            {
+                "slot_id": slot_type,
+                "type": slot_type,
+                "items": slot_items.get(slot_type, []),
+            }
+            for slot_type in SLOT_ASSET_MAP.keys()
+        ]
+
+        return {
+            "configuration": {"id": configuration.id, "name": configuration.name},
+            "assets": assets,
+            "slots": slots,
+        }
+
+    @staticmethod
+    @transaction.atomic
+    def save_configuration_edit(configuration_id, slots):
+        configuration, _ = Configuration.objects.get_or_create(
+            id=configuration_id, defaults={"name": f"構成{configuration_id}"}
+        )
+
+        ConfigurationItem.objects.filter(configuration=configuration).delete()
+
+        items = []
+        for slot in slots:
+            slot_type = slot["type"]
+            asset_type = SLOT_ASSET_MAP[slot_type]
+            for index, asset_id in enumerate(slot["items"]):
+                items.append(
+                    ConfigurationItem(
+                        configuration=configuration,
+                        slot_type=slot_type,
+                        asset_type=asset_type,
+                        asset_id=asset_id,
+                        order_index=index,
+                    )
+                )
+
+        ConfigurationItem.objects.bulk_create(items)

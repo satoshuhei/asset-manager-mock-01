@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/config_editor.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="config-editor-page">
+    <div class="config-editor-toolbar">
+        <div class="config-editor-title">構成編集</div>
+        <button id="config-editor-save" class="config-editor-button primary" type="button">保存</button>
+        <span id="config-editor-status" class="config-editor-status"></span>
+    </div>
+
+    <div
+        id="config-editor-root"
+        class="config-editor-root"
+        data-load-url="{% url 'configuration_edit_load' configuration_id=initial_data.configuration.id %}"
+        data-save-url="{% url 'configuration_edit_save' configuration_id=initial_data.configuration.id %}"
+    ></div>
+
+    {{ initial_data|json_script:"config-editor-data" }}
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'vendor/config_editor/app.js' %}"></script>
+{% endblock %}
