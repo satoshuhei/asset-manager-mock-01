@@ -66,6 +66,38 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0007
+
+### Instruction
+2 go
+
+### Instruction Summary
+接続の方向性表示（矢印やラベル）を追加する。
+
+### Design Interpretation
+UI拡張はstatic/テンプレートの範囲で実施し、保存処理やservices層は変更しない。CDN禁止を維持する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/graph.js
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 接続の方向性を矢印で可視化するため
+
+### Implementation Summary
+SVGの接続線に矢印マーカーを追加し、接続方向を表示した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0006
 
 ### Instruction

@@ -187,6 +187,9 @@ function drawLinks() {
         linesLayer.removeChild(linesLayer.firstChild);
     }
 
+    const defs = createArrowMarker();
+    linesLayer.appendChild(defs);
+
     links.forEach((link, index) => {
         const source = nodes.find((node) => node.id === link.source_id);
         const target = nodes.find((node) => node.id === link.target_id);
@@ -205,10 +208,31 @@ function drawLinks() {
         line.setAttribute("stroke", "#2d6cdf");
         line.setAttribute("stroke-width", "2");
         line.setAttribute("opacity", "0.8");
+        line.setAttribute("marker-end", "url(#arrow-head)");
         line.dataset.index = String(index);
         line.addEventListener("click", () => removeLink(index));
         linesLayer.appendChild(line);
     });
+}
+
+function createArrowMarker() {
+    const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+    const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
+    marker.setAttribute("id", "arrow-head");
+    marker.setAttribute("viewBox", "0 0 10 10");
+    marker.setAttribute("refX", "8");
+    marker.setAttribute("refY", "5");
+    marker.setAttribute("markerWidth", "8");
+    marker.setAttribute("markerHeight", "8");
+    marker.setAttribute("orient", "auto-start-reverse");
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M 0 0 L 10 5 L 0 10 z");
+    path.setAttribute("fill", "#2d6cdf");
+
+    marker.appendChild(path);
+    defs.appendChild(marker);
+    return defs;
 }
 
 function removeLink(index) {
