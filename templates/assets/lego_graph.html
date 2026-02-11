@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/lego_graph.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="lego-page">
+    <div class="lego-toolbar">
+        <div class="lego-title">レゴ型 資産構成</div>
+        <button id="lego-save" class="lego-button primary" type="button">保存</button>
+        <button id="lego-reload" class="lego-button" type="button">再読込</button>
+        <span id="lego-status" class="lego-status"></span>
+    </div>
+
+    <div id="lego-canvas" class="lego-canvas" data-load-url="{% url 'asset_lego_load' %}" data-save-url="{% url 'asset_lego_save' %}"></div>
+
+    <div class="lego-hint">
+        <p>デバイスのスロットにライセンス/消耗品ブロックをドラッグすると吸着します。</p>
+        <p>型が合わない場合ははまりません。</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'assets/lego_graph.js' %}"></script>
+{% endblock %}

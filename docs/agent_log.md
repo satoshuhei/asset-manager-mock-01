@@ -66,6 +66,236 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0019
+
+### Instruction
+ダメですね。。
+ここまでの課題を書き残して、コミットとプッシュしてください。
+
+### Instruction Summary
+レゴ型UIの課題を記録し、現在の変更をコミットしてプッシュする。
+
+### Design Interpretation
+課題はドキュメント化して残し、変更内容をまとめてコミット・プッシュする。実装内容の修正は行わない。
+
+### Change Plan
+- 追加ファイル:
+  - docs/issues/0001-lego-ui-issues.md
+- 変更ファイル:
+  - docs/agent_log.md
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 現状の課題を記録し、作業状態を保存するため
+
+### Implementation Summary
+レゴ型UIの課題メモを追加し、変更をコミット・プッシュする。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0017
+
+### Instruction
+いろいろな操作を試しましたが、まったく吸着しません。
+
+### Instruction Summary
+レゴ型UIの吸着が成立しない問題を修正する。
+
+### Design Interpretation
+スロット座標とブロック座標の基準を統一し、吸着判定が成立するように調整する。services層にロジックを集約し、保存フローは維持する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - assets/services/asset_graph_service.py
+  - static/assets/lego_graph.js
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - スロット配置と吸着判定の座標不整合を解消するため
+
+### Implementation Summary
+スロットの配置基準を揃え、クライアント側でデバイス位置からスロットを再計算して吸着判定を安定させた。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0016
+
+### Instruction
+デバイスとスロットの位置関係が、でたらめです。吸着について、いろいろ試しましたが吸着しませんでした。
+
+### Instruction Summary
+レゴ型UIのスロット位置と吸着判定を修正する。
+
+### Design Interpretation
+スロット座標とブロック座標の基準を統一し、吸着判定が正しく動作するように調整する。services層にロジックを集約し、保存フローは維持する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/lego_graph.css
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - ブロックの寸法を固定し、スロットとの位置関係と吸着判定を安定させるため
+
+### Implementation Summary
+レゴブロックのサイズとボックスモデルを固定し、吸着判定の基準を安定させた。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0015
+
+### Instruction
+クリックして動かそうとする瞬間に、左下にワープします。
+
+### Instruction Summary
+レゴ型UIのドラッグ開始時に左下へワープする挙動を修正する。
+
+### Design Interpretation
+UIのドラッグ開始処理のみを調整し、クリック時に座標が更新されないようにする。services層や保存処理は変更しない。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/lego_graph.js
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - ドラッグ開始時の座標基準を安定させ、ワープを防止するため
+
+### Implementation Summary
+キャンバス内の相対座標とオフセットを使ってドラッグ位置を算出し、開始時のジャンプを防止した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0014
+
+### Instruction
+動作確認したいです。
+
+### Instruction Summary
+レゴ型UIの動作確認の準備と手順提示を行う。
+
+### Design Interpretation
+コード変更は行わず、サンプルデータ投入と開発サーバ起動で動作確認を行う。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 動作確認の準備と手順提示のみを行うため
+
+### Implementation Summary
+サンプルデータ生成と開発サーバ起動を行い、確認手順を案内する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0013
+
+### Instruction
+目的:
+資産構成管理画面に「レゴ型UI（ブロックがはまるUI）」を実装する。
+
+前提:
+- ai/guide.md を厳守する
+- 業務ロジックは必ず services 層に実装する
+- 保存は Form 検証 → Service 経由
+- CDNは禁止
+- 外部依存の追加は禁止（提案のみ可）
+- 出力は日本語
+
+要件:
+- Device / License / Consumable をブロックとして表示
+- 各ブロックにはカテゴリ制約を持たせる
+- 構成ノードにドラッグすると「吸着」する
+- 型が合わない場合ははまらない
+- 保存時は JSON で構成を送信する
+- サーバ側で必ず Form で検証する
+
+まず以下のみ出力してください（コード禁止）:
+
+1. 実装方針（アーキテクチャ説明）
+2. 追加/変更するファイル一覧
+3. Form設計
+4. Service設計
+5. データ構造（JSON例）
+6. UI制約の実装方法（スナップ判定の方針）
+
+その後、docs/agent_log.md に追記するログ内容を提示してください。
+
+コードはまだ出さないでください。
+
+### Instruction Summary
+レゴ型UIで資産ブロックを吸着させる画面の方針・設計・JSON例・スナップ判定方針を提示する。
+
+### Design Interpretation
+Django SSRを維持し、Form検証→Service保存の流れで構成JSONを扱う。UIの吸着判定はフロントで行い、サーバ側で必ず再検証する。
+
+### Change Plan
+- 追加ファイル:
+  - static/assets/lego_graph.js
+  - static/assets/lego_graph.css
+  - templates/assets/lego_graph.html
+- 変更ファイル:
+  - assets/forms.py
+  - assets/services/asset_graph_service.py
+  - assets/views.py
+  - assets/urls.py
+  - templates/base.html
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - レゴ型UIの表示と吸着処理、保存時の検証/登録を追加するため
+
+### Implementation Summary
+レゴ型UI用の画面とスナップ判定、JSON保存フローを追加する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0012
 
 ### Instruction
