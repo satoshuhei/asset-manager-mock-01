@@ -66,6 +66,102 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0012
+
+### Instruction
+動作確認したいです。再起動してください。
+
+### Instruction Summary
+開発サーバを再起動して動作確認を行う。
+
+### Design Interpretation
+コード変更は行わず、開発サーバの再起動のみを実施する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 動作確認のために開発サーバを再起動するため
+
+### Implementation Summary
+開発サーバを停止し、再起動する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0011
+
+### Instruction
+GUIが変です。カードをクリックすると、カードが別の場所にワープします。
+
+### Instruction Summary
+カードクリック時のワープ挙動を修正する。
+
+### Design Interpretation
+UIのドラッグ処理のみを調整し、クリック時は移動しないようにする。services層や保存処理は変更しない。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/graph.js
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - クリック時の誤移動を防止し、ドラッグのみで位置変更するため
+
+### Implementation Summary
+ドラッグ開始の閾値と直後クリック抑止を追加し、クリック時の座標更新を防止した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0010
+
+### Instruction
+動作確認したいです。準備と手順説明を、実行してください。
+
+### Instruction Summary
+動作確認の準備を実行し、確認手順を提示する。
+
+### Design Interpretation
+コード変更は行わず、サンプルデータ投入と既存手順に従った確認を行う。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 動作確認の準備と手順提示のみを行うため
+
+### Implementation Summary
+サンプルデータ生成コマンドを実行し、確認手順を案内する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0009
 
 ### Instruction

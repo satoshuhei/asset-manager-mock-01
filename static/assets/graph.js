@@ -18,6 +18,8 @@ let links = [];
 let selectedNodeId = null;
 let tempId = -1;
 let undoStack = [];
+let recentDragAt = 0;
+let recentDragNodeId = null;
 
 const typeLabels = {
     device: "デバイス",
@@ -103,6 +105,10 @@ function handleRename(node, nameEl) {
 function handleSelect(card) {
     const nodeId = Number(card.dataset.id);
 
+    if (recentDragNodeId === nodeId && Date.now() - recentDragAt < 250) {
+        return;
+    }
+
     document.querySelectorAll(".asset-card").forEach((el) => {
         el.classList.remove("selected");
     });
@@ -162,10 +168,16 @@ function startDrag(event, card) {
     const startY = event.clientY;
     const originX = node.x;
     const originY = node.y;
+    let moved = false;
+    const threshold = 4;
 
     function onMove(moveEvent) {
         const deltaX = moveEvent.clientX - startX;
         const deltaY = moveEvent.clientY - startY;
+        if (!moved && Math.hypot(deltaX, deltaY) < threshold) {
+            return;
+        }
+        moved = true;
         node.x = originX + deltaX;
         node.y = originY + deltaY;
         card.style.left = `${node.x}px`;
@@ -176,6 +188,10 @@ function startDrag(event, card) {
     function onUp() {
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
+        if (moved) {
+            recentDragAt = Date.now();
+            recentDragNodeId = nodeId;
+        }
     }
 
     window.addEventListener("pointermove", onMove);
