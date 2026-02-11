@@ -103,6 +103,48 @@ UIはカード/バケット/ブロック等のリッチ操作を許可する。
 
 ---
 
+## Agent Logging Rule
+
+生成AIは、すべての実装指示に対して、
+以下の内容を docs/agent_log.md に追記する形式で出力する。
+
+### 出力フォーマット
+
+## YYYY-MM-DD HH:MM JST / Task-XXXX
+
+### Instruction
+ユーザーから受け取った指示内容（原文）
+
+### Instruction Summary
+指示内容の要約
+
+### Design Interpretation
+設計文書との整合説明
+
+### Change Plan
+- 追加ファイル:
+- 変更ファイル:
+- 削除ファイル:
+- 各変更理由（1行）
+
+### Implementation Summary
+実装内容の要約
+
+### Self-Check
+- services層遵守: OK / NG
+- Form検証遵守: OK / NG
+- CDN未使用: OK / NG
+- 日本語出力: OK / NG
+
+---
+
+生成AIは、上記のログ形式を提示したうえで、
+コードを出力する。
+
+ユーザーの許可なしにログ形式を変更してはならない。
+
+---
+
 ## Output Rule
 
 生成AIが作成する成果物（コードコメント、設計文書、README、ADR、ログ出力文言、画面表示文言など）は、原則として日本語で記述する。
