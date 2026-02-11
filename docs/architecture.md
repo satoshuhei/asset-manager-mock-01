@@ -15,7 +15,7 @@ Waitress (WSGI)
   ↓
 Django
   ↓
-MySQL
+SQLite
 
 ---
 
