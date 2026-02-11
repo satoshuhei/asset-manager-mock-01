@@ -21,6 +21,9 @@
 - Hosting: Windows Server + IIS（Reverse Proxy）+ Waitress
 - CDN: 使用しない
 
+フロントエンド依存は npm で取得してよいが、配布物は static/vendor 配下へコピーして同梱する。
+ブラウザが読み込むのは static 配下の同梱ファイルのみとする。
+
 生成AIは以下を変更してはならない。
 
 - 技術スタック
