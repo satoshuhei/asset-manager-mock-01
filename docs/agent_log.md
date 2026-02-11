@@ -66,6 +66,212 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0028
+
+### Instruction
+承認します。
+
+### Instruction Summary
+スロット型UIの実装に着手する。
+
+### Design Interpretation
+Django SSRを維持し、JSON→Form検証→Service保存の流れで構成を保存する。スロット判定はフロントで行い、サーバ側で再検証する。
+
+### Change Plan
+- 追加ファイル:
+  - static/assets/slot_graph.js
+  - static/assets/slot_graph.css
+  - templates/assets/slot_graph.html
+- 変更ファイル:
+  - assets/forms.py
+  - assets/services/asset_graph_service.py
+  - assets/views.py
+  - assets/urls.py
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - スロット型UIの表示と保存フローを追加するため
+
+### Implementation Summary
+スロット型UIの画面/JS/CSSと保存フローを追加した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0027
+
+### Instruction
+追加で、型の合う合わないの定義を画面上に明記してください。これはデバッグ用の機能です、
+
+### Instruction Summary
+型一致/不一致の定義を画面に明記する（デバッグ用）。
+
+### Design Interpretation
+UIの説明追加のみで対応し、保存フローやservices層は変更しない。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - templates/assets/bucket_graph.html
+  - static/assets/bucket_graph.css
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 型一致の定義を画面上に明示するため
+
+### Implementation Summary
+バケットUIに型一致/不一致の定義を追記した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0025
+
+### Instruction
+何を入れても、型が合わないため吸着できませんエラーになります。
+
+### Instruction Summary
+バケットの型判定が常に失敗する問題を修正する。
+
+### Design Interpretation
+UI側の型判定とバケット定義を正規化し、吸着判定が正しく動くようにする。保存フローは維持する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/bucket_graph.js
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 型判定の整合性を回復し、吸着できるようにするため
+
+### Implementation Summary
+型の正規化とバケット選択ロジックを見直し、適合バケットのみ吸着判定するように修正した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0024
+
+### Instruction
+バケットのサイズを調整してください。
+今は下図でして、バケットのサイズが小さいです。
+
+### Instruction Summary
+バケットのサイズを拡大して見やすくする。
+
+### Design Interpretation
+UIの見た目調整のみを行い、保存フローやservices層は変更しない。必要ならバケット定義の寸法も調整する。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - static/assets/bucket_graph.css
+  - assets/services/asset_graph_service.py
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - バケットの視認性を改善するため
+
+### Implementation Summary
+バケットの寸法と表示サイズを拡大した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0023
+
+### Instruction
+1
+
+### Instruction Summary
+バケット＋制約型UIの動作確認を実行する。
+
+### Design Interpretation
+コード変更は行わず、サンプルデータ投入と開発サーバ起動で動作確認を行う。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 動作確認の実行のみを行うため
+
+### Implementation Summary
+サンプルデータ生成と開発サーバ起動を行い、確認手順を案内する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0022
+
+### Instruction
+go
+
+### Instruction Summary
+Interact.js前提のバケット＋制約型モックを実装する。
+
+### Design Interpretation
+Django SSRを維持し、Form検証→Service保存の流れでJSONを扱う。外部依存は追加せず、静的JSで最小モックを実装する。
+
+### Change Plan
+- 追加ファイル:
+  - templates/assets/bucket_graph.html
+  - static/assets/bucket_graph.css
+  - static/assets/bucket_graph.js
+- 変更ファイル:
+  - templates/base.html
+  - assets/forms.py
+  - assets/services/asset_graph_service.py
+  - assets/views.py
+  - assets/urls.py
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - バケットUIと保存フローを追加し、JSON検証とサービス保存を実装するため
+
+### Implementation Summary
+バケット型UIの画面/静的JS/CSS、フォーム検証、サービス保存、ルーティングを追加した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0012
 
 ### Instruction

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/slot_graph.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="slot-page">
+    <div class="slot-toolbar">
+        <div class="slot-title">スロット型 資産構成</div>
+        <button id="slot-save" class="slot-button primary" type="button">保存</button>
+        <button id="slot-reload" class="slot-button" type="button">再読込</button>
+        <span id="slot-status" class="slot-status"></span>
+    </div>
+
+    <div id="slot-canvas" class="slot-canvas" data-load-url="{% url 'asset_slot_load' %}" data-save-url="{% url 'asset_slot_save' %}"></div>
+
+    <div class="slot-hint">
+        <p>ライセンス/消耗品ブロックをスロット内にドラッグすると吸着します。</p>
+        <p>型が合わない場合は吸着しません。スロット内は複数ブロックを許可します。</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'assets/slot_graph.js' %}"></script>
+{% endblock %}

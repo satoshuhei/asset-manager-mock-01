@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/bucket_graph.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="bucket-page">
+    <div class="bucket-toolbar">
+        <div class="bucket-title">バケット＋制約型 資産構成</div>
+        <button id="bucket-save" class="bucket-button primary" type="button">保存</button>
+        <button id="bucket-reload" class="bucket-button" type="button">再読込</button>
+        <span id="bucket-status" class="bucket-status"></span>
+    </div>
+
+    <div id="bucket-canvas" class="bucket-canvas" data-load-url="{% url 'asset_bucket_load' %}" data-save-url="{% url 'asset_bucket_save' %}"></div>
+
+    <div class="bucket-hint">
+        <p>ライセンス/消耗品ブロックをバケットにドラッグすると吸着します。</p>
+        <p>型が合わない場合は吸着しません。</p>
+    </div>
+
+    <div class="bucket-debug">
+        <div class="bucket-debug-title">型一致の定義（デバッグ用）</div>
+        <ul class="bucket-debug-list">
+            <li>ライセンス型ブロック → ライセンス用バケットのみ吸着</li>
+            <li>消耗品型ブロック → 消耗品用バケットのみ吸着</li>
+            <li>上記以外の組み合わせは不一致として扱う</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'assets/bucket_graph.js' %}"></script>
+{% endblock %}
