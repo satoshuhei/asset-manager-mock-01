@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page">
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <label class="toolbar-label">種類</label>
+            <select id="node-type" class="toolbar-select">
+                <option value="device">デバイス</option>
+                <option value="license">ライセンス</option>
+                <option value="consumable">消耗品</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <label class="toolbar-label">名称</label>
+            <input id="node-name" class="toolbar-input" type="text" placeholder="名称を入力">
+        </div>
+        <div class="toolbar-group toolbar-filter">
+            <span class="toolbar-label">表示</span>
+            <label class="filter-item">
+                <input class="filter-toggle" type="checkbox" value="device" checked>
+                <span>デバイス</span>
+            </label>
+            <label class="filter-item">
+                <input class="filter-toggle" type="checkbox" value="license" checked>
+                <span>ライセンス</span>
+            </label>
+            <label class="filter-item">
+                <input class="filter-toggle" type="checkbox" value="consumable" checked>
+                <span>消耗品</span>
+            </label>
+        </div>
+        <button id="add-node" class="toolbar-button" type="button">カード追加</button>
+        <button id="save-graph" class="toolbar-button primary" type="button">保存</button>
+        <button id="reload-graph" class="toolbar-button" type="button">再読込</button>
+        <span id="status" class="toolbar-status"></span>
+    </div>
+
+    <div id="graph-canvas" class="graph-canvas" data-load-url="{% url 'asset_graph_load' %}" data-save-url="{% url 'asset_graph_save' %}">
+        <svg id="graph-lines" class="graph-lines"></svg>
+    </div>
+
+    <div class="hint">
+        <p>カードをクリックして接続元を選び、別カードをクリックすると接続します。</p>
+        <p>カードはドラッグで移動できます。ダブルクリックで名称を変更します。</p>
+        <p>線をクリックすると接続を削除できます。表示チェックで絞り込みます。</p>
+    </div>
+</section>
+
+<script src="{% static 'vendor/jsplumb/jsplumb.min.js' %}"></script>
+<script src="{% static 'assets/graph.js' %}"></script>
+{% endblock %}

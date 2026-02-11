@@ -1,0 +1,100 @@
+## 2026-02-11 00:00 JST / Task-0004
+
+### Instruction
+タスク:資産管理の構成を管理するために、画面操作をイメージするためのモックを作成したいです。 資産はデバイスとライセンスと消耗品の分類でいいですかね。n:n:nの構成を、直感的に参照させて、登録させて、変更させたいです。
+jsPlumbを活用した、カード接続（ブロック接続型）で進めてください。
+
+まず、実装方針のみを日本語で提示してください。
+次を必ず含めること:
+1) 追加/変更するファイル一覧（パス単位）
+2) 画面/URL一覧
+3) データモデル案（テーブル/関連）
+4) Form設計（受け取る項目、検証ポイント）
+5) Service設計（関数/メソッド名、責務、トランザクション方針）
+6) 例外/エラー表示方針
+7) テスト方針（どこをどうテストするか）
+
+まだコードは書かないでください。
+
+### Instruction Summary
+資産（デバイス/ライセンス/消耗品）のn:n:n構成を、jsPlumbのカード接続UIで参照・登録・変更できるモックとして実装する。
+
+### Design Interpretation
+Django SSR前提でViewは薄く、入力検証はForm/ModelForm、保存や関連更新はservices層に集約する。CDNは禁止のためjsPlumbはstatic/vendorへ同梱する。
+
+### Change Plan
+- 追加ファイル:
+  - manage.py
+  - config/__init__.py
+  - config/settings.py
+  - config/urls.py
+  - config/wsgi.py
+  - config/asgi.py
+  - assets/__init__.py
+  - assets/apps.py
+  - assets/models.py
+  - assets/forms.py
+  - assets/services/__init__.py
+  - assets/services/asset_graph_service.py
+  - assets/views.py
+  - assets/urls.py
+  - assets/migrations/__init__.py
+  - assets/migrations/0001_initial.py
+  - templates/base.html
+  - templates/assets/graph.html
+  - static/assets/graph.js
+  - static/assets/graph.css
+  - static/vendor/jsplumb/jsplumb.min.js
+  - tests/assets/__init__.py
+  - tests/assets/test_services_asset_graph.py
+  - tests/assets/test_forms.py
+- 変更ファイル:
+  - なし
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - 画面UI/フォーム/サービス/ルーティング/静的アセットの追加により、n:n:n構成の参照・登録・変更を実現するため
+
+### Implementation Summary
+Djangoプロジェクト骨格、資産モデル、関連保存サービス、カード接続UI、静的アセット同梱、テストの最小構成を追加する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
+## 2026-02-11 00:00 JST / Task-0005
+
+### Instruction
+1と2と3を進めてください。
+
+### Instruction Summary
+マイグレーションと動作確認の手順を用意し、UIの操作性（接続削除・フィルタ）を拡張し、コミットまで進める。
+
+### Design Interpretation
+手順はREADMEに明記し、UI拡張はstaticとテンプレートの範囲で実施する。保存処理はservices層を維持し、外部CDNは使用しない。
+
+### Change Plan
+- 追加ファイル:
+  - なし
+- 変更ファイル:
+  - README.md
+  - templates/assets/graph.html
+  - static/assets/graph.js
+  - static/assets/graph.css
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - マイグレーション手順の提示と、接続削除・フィルタの操作性を追加するため
+
+### Implementation Summary
+READMEに実行手順を追加し、カード接続UIにフィルタと接続削除を追加した。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
