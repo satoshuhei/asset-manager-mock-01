@@ -15,6 +15,27 @@ ASSET_MODEL_MAP = {
     AssetRelation.TYPE_CONSUMABLE: AssetConsumable,
 }
 
+SLOT_TYPE_MAP = {
+    "device_slot": AssetRelation.TYPE_DEVICE,
+    "license_slot": AssetRelation.TYPE_LICENSE,
+    "consumable_slot": AssetRelation.TYPE_CONSUMABLE,
+}
+
+SLOT_LAYOUT = [
+    ("device_slot", 680, 60, 220, 160),
+    ("license_slot", 680, 240, 220, 160),
+    ("consumable_slot", 680, 420, 220, 160),
+]
+
+BLOCK_COLUMNS = {
+    AssetRelation.TYPE_DEVICE: 40,
+    AssetRelation.TYPE_LICENSE: 260,
+    AssetRelation.TYPE_CONSUMABLE: 480,
+}
+
+BLOCK_START_Y = 80
+BLOCK_GAP_Y = 56
+
 
 class AssetGraphService:
     @staticmethod
@@ -79,3 +100,92 @@ class AssetGraphService:
                 to_type=link["target_type"],
                 to_id=target_id,
             )
+
+    @staticmethod
+    def load_slot_magnet():
+        nodes = []
+        for node_type in [
+            AssetRelation.TYPE_DEVICE,
+            AssetRelation.TYPE_LICENSE,
+            AssetRelation.TYPE_CONSUMABLE,
+        ]:
+            model = ASSET_MODEL_MAP[node_type]
+            for index, asset in enumerate(model.objects.all().order_by("id")):
+                if node_type == AssetRelation.TYPE_DEVICE:
+                    attrs = [
+                        f"DEV-{asset.id:03d}",
+                        "ECU評価機",
+                        "本社ラボ",
+                        "担当: 未割当",
+                        "状態: 稼働中",
+                    ]
+                elif node_type == AssetRelation.TYPE_LICENSE:
+                    attrs = [
+                        "DSP解析",
+                        "年額",
+                        "更新: 2026-12",
+                    ]
+                else:
+                    attrs = [
+                        "在庫: 12",
+                        "保管: 倉庫A",
+                    ]
+                nodes.append(
+                    {
+                        "id": asset.id,
+                        "type": node_type,
+                        "name": asset.name,
+                        "attrs": attrs,
+                        "x": BLOCK_COLUMNS[node_type],
+                        "y": BLOCK_START_Y + (index * BLOCK_GAP_Y),
+                    }
+                )
+
+        slots = []
+        slot_items = {slot_type: [] for slot_type in SLOT_TYPE_MAP.keys()}
+        slot_relations = (
+            AssetRelation.objects.filter(
+                from_id=0, relation_type__in=SLOT_TYPE_MAP.keys()
+            )
+            .order_by("created_at", "id")
+        )
+        for relation in slot_relations:
+            slot_type = relation.relation_type
+            expected_type = SLOT_TYPE_MAP.get(slot_type)
+            if relation.from_type != expected_type or relation.to_type != expected_type:
+                continue
+            slot_items[slot_type].append(relation.to_id)
+
+        for slot_type, x, y, width, height in SLOT_LAYOUT:
+            slots.append(
+                {
+                    "id": slot_type,
+                    "type": slot_type,
+                    "accepts": [SLOT_TYPE_MAP[slot_type]],
+                    "x": x,
+                    "y": y,
+                    "w": width,
+                    "h": height,
+                    "items": slot_items.get(slot_type, []),
+                }
+            )
+
+        return {"nodes": nodes, "slots": slots}
+
+    @staticmethod
+    @transaction.atomic
+    def save_slot_magnet(slots):
+        slot_types = list(SLOT_TYPE_MAP.keys())
+        AssetRelation.objects.filter(from_id=0, relation_type__in=slot_types).delete()
+
+        for slot in slots:
+            slot_type = slot["type"]
+            asset_type = SLOT_TYPE_MAP[slot_type]
+            for item_id in slot["items"]:
+                AssetRelation.objects.create(
+                    from_type=asset_type,
+                    from_id=0,
+                    to_type=asset_type,
+                    to_id=item_id,
+                    relation_type=slot_type,
+                )

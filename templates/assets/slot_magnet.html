@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/slot_magnet.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="slot-magnet-page">
+    <div class="slot-magnet-toolbar">
+        <div class="slot-magnet-title">スロット型（マグネット吸着）</div>
+        <button id="slot-magnet-save" class="slot-magnet-button primary" type="button">保存</button>
+        <button id="slot-magnet-reload" class="slot-magnet-button" type="button">再読込</button>
+        <span id="slot-magnet-status" class="slot-magnet-status"></span>
+    </div>
+
+    <div id="slot-magnet-canvas" class="slot-magnet-canvas" data-load-url="{% url 'asset_slot_magnet_load' %}" data-save-url="{% url 'asset_slot_magnet_save' %}"></div>
+
+    <div class="slot-magnet-hint">
+        <p>ブロックをスロット付近にドラッグすると自動的に吸着します。</p>
+        <p>型が一致しないスロットには吸着しません。スロット内は複数ブロックを許可します。</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'assets/slot_magnet.js' %}"></script>
+{% endblock %}

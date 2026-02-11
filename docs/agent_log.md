@@ -66,6 +66,44 @@ Djangoプロジェクト骨格、資産モデル、関連保存サービス、�
 
 ---
 
+## 2026-02-11 00:00 JST / Task-0013
+
+### Instruction
+資産構成編集UIを「スロット型 + マグネット吸着（動作のみ）」に変更する。ブロックをスロットに近づけると一定距離以内で自動的に吸着し、スロットに配置される。
+
+### Instruction Summary
+スロット型UIにマグネット吸着を実装し、保存はスロット内ID配列をJSONで送信し、Form検証→Serviceで中間テーブル更新を行う。
+
+### Design Interpretation
+Django SSR前提でViewは薄く、入力検証はForm、保存はServiceに集約する。CDNは禁止のため、UIは素のJavaScriptで実装する。
+
+### Change Plan
+- 追加ファイル:
+  - templates/assets/slot_magnet.html
+  - static/assets/slot_magnet.js
+  - static/assets/slot_magnet.css
+- 変更ファイル:
+  - assets/urls.py
+  - assets/views.py
+  - assets/forms.py
+  - assets/services/asset_graph_service.py
+  - templates/base.html
+- 削除ファイル:
+  - なし
+- 各変更理由（1行）
+  - マグネット吸着型スロットUIの表示・検証・保存を行うため
+
+### Implementation Summary
+マグネット吸着UIの描画と保存処理を追加し、Formでスロット配列JSONを検証してServiceで関連を更新する。
+
+### Self-Check
+- services層遵守: OK
+- Form検証遵守: OK
+- CDN未使用: OK
+- 日本語出力: OK
+
+---
+
 ## 2026-02-11 00:00 JST / Task-0012
 
 ### Instruction

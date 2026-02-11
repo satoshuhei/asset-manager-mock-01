@@ -1,6 +1,12 @@
 from django import forms
 
-from .models import AssetRelation
+from .models import AssetConsumable, AssetDevice, AssetLicense, AssetRelation
+
+SLOT_TYPE_MAP = {
+    "device_slot": (AssetRelation.TYPE_DEVICE, AssetDevice),
+    "license_slot": (AssetRelation.TYPE_LICENSE, AssetLicense),
+    "consumable_slot": (AssetRelation.TYPE_CONSUMABLE, AssetConsumable),
+}
 
 
 class GraphSaveForm(forms.Form):
@@ -87,4 +93,86 @@ class GraphSaveForm(forms.Form):
             if (link["target_type"], link["target_id"]) not in node_keys:
                 raise forms.ValidationError("linksのtargetがnodesに存在しません。")
 
+        return cleaned_data
+
+
+class SlotMagnetSaveForm(forms.Form):
+    slots = forms.JSONField()
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_slots(self):
+        slots = self.cleaned_data["slots"]
+        if not isinstance(slots, list):
+            raise forms.ValidationError("slotsは配列で指定してください。")
+
+        cleaned = []
+        seen_slot_ids = set()
+        seen_slot_types = set()
+        seen_items = set()
+        ids_by_type = {asset_type: set() for asset_type, _ in SLOT_TYPE_MAP.values()}
+
+        for slot in slots:
+            if not isinstance(slot, dict):
+                raise forms.ValidationError("slotsの要素はオブジェクトで指定してください。")
+
+            slot_id = str(slot.get("slot_id", "")).strip()
+            if not slot_id:
+                raise forms.ValidationError("slot_idは必須です。")
+
+            slot_type = slot.get("type")
+            if slot_type not in SLOT_TYPE_MAP:
+                raise forms.ValidationError("slotのtypeが不正です。")
+            if slot_id != slot_type:
+                raise forms.ValidationError("slot_idとtypeが一致しません。")
+
+            if slot_id in seen_slot_ids:
+                raise forms.ValidationError("slot_idが重複しています。")
+            if slot_type in seen_slot_types:
+                raise forms.ValidationError("slotのtypeが重複しています。")
+
+            items = slot.get("items", [])
+            if not isinstance(items, list):
+                raise forms.ValidationError("itemsは配列で指定してください。")
+
+            cleaned_items = []
+            for item_id in items:
+                if not isinstance(item_id, int):
+                    raise forms.ValidationError("itemsの要素は整数で指定してください。")
+                if item_id in seen_items:
+                    raise forms.ValidationError("itemsが重複しています。")
+                if item_id in cleaned_items:
+                    raise forms.ValidationError("items内で重複しています。")
+                cleaned_items.append(item_id)
+                seen_items.add(item_id)
+
+                asset_type, _ = SLOT_TYPE_MAP[slot_type]
+                ids_by_type[asset_type].add(item_id)
+
+            cleaned.append({
+                "slot_id": slot_id,
+                "type": slot_type,
+                "items": cleaned_items,
+            })
+            seen_slot_ids.add(slot_id)
+            seen_slot_types.add(slot_type)
+
+        for slot_type, (asset_type, model) in SLOT_TYPE_MAP.items():
+            ids = ids_by_type.get(asset_type, set())
+            if not ids:
+                continue
+            existing = set(model.objects.filter(id__in=ids).values_list("id", flat=True))
+            missing = ids - existing
+            if missing:
+                raise forms.ValidationError("slot内のIDが存在しません。")
+
+        return cleaned
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if self.user is not None and getattr(self.user, "is_authenticated", False):
+            if not self.user.has_perm("assets.change_assetrelation"):
+                raise forms.ValidationError("権限がありません。")
         return cleaned_data
